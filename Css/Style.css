@@ -1,0 +1,272 @@
+:root{
+  --verde-oscuro:#0F3D2E;
+  --verde-bambu:#2E7D32;
+  --verde-claro:#C3D88A;
+  --madera:#6B3F1D;
+  --dorado:#F2A007;
+  --crema:#F8F3E9;
+  --texto:#222A22;
+  --blanco:#FFFFFF;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+
+/* 🌿 Fondo general del cuerpo con bambú suave */
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--texto);
+  line-height:1.6;
+  background-color:var(--crema);
+  background-image:url('../IMG/Bambu.png');
+  background-size:300px auto;
+  background-repeat:repeat;
+  background-attachment:fixed;
+  background-blend-mode:soft-light;
+}
+
+h1.nombre-restaurante{
+  font-size:clamp(1.6rem, 2.5vw, 2.4rem);
+  margin:0;
+  letter-spacing:.5px;
+}
+h2{
+  color:var(--verde-oscuro);
+  margin:0 0 12px 0;
+  border-bottom:3px solid var(--dorado);
+  padding-bottom:8px;
+  text-align:center;
+  width:100%;
+  font-size:clamp(1.1rem, 2vw, 1.6rem);
+}
+
+/* ===============================
+   🔰 HEADER CON BAMBÚ ANIMADO
+   =============================== */
+header{
+  color:var(--blanco);
+  padding:28px 20px;
+  border-bottom:6px solid var(--dorado);
+  text-align:center;
+  border-top-left-radius:12px;
+  border-top-right-radius:12px;
+
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:url('../IMG/Bambu.png');
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center bottom;
+  animation:bambuDrift 28s ease-in-out infinite;
+  will-change:background-position;
+  z-index:0;
+}
+header::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(15,61,46,.88), rgba(15,61,46,.88));
+  z-index:1;
+}
+header .perfil{position:relative; z-index:2;}
+
+.perfil{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.foto-perfil{
+  width:150px;
+  height:150px;
+  max-width:35vw;
+  max-height:35vw;
+  border-radius:50%;
+  border:4px solid var(--dorado);
+  object-fit:cover;
+  background-color:var(--blanco);
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+section{
+  max-width:1100px;
+  margin:32px auto;
+  padding:20px;
+  background:var(--blanco);
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  border:2px solid rgba(15,61,46,.07);
+}
+
+.anuncio{
+  display:flex; justify-content:center; align-items:center; gap:10px;
+  background:linear-gradient(180deg, rgba(242,160,7,.15), rgba(242,160,7,.05));
+  border:2px dashed var(--dorado);
+  color:var(--verde-oscuro);
+  font-weight:700; letter-spacing:.5px;
+  text-align:center; padding:12px;
+}
+.anuncio .badge{
+  background:var(--dorado); color:var(--verde-oscuro);
+  padding:6px 12px; border-radius:999px; font-weight:800;
+}
+
+.info-restaurante{text-align:center; font-size:clamp(1rem, 1.3vw, 1.06rem)}
+
+/* HORARIO */
+#horarios{ max-width:600px; margin:24px auto; padding:16px 24px; }
+.horarios{ display:flex; justify-content:center; align-items:center; }
+.horario-item{
+  background:linear-gradient(180deg, rgba(242,160,7,.08), rgba(242,160,7,.02));
+  border:1px solid rgba(242,160,7,.25);
+  padding:12px 24px; border-radius:12px; text-align:center;
+  font-size:1rem; box-shadow:0 2px 5px rgba(0,0,0,.05);
+}
+.horario-item h3{margin:0 0 6px; font-size:1.05rem}
+.horario-item p{margin:0; font-size:0.95rem}
+
+/* CARRUSEL */
+.carrusel{
+  position:relative;
+  max-width:600px;
+  margin:0 auto;
+  border-radius:12px;
+  overflow:hidden;
+  border:3px solid var(--madera);
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  background:#0001;
+}
+.carrusel img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  display:block;
+}
+.carrusel .nav{
+  position:absolute;
+  top:50%; transform:translateY(-50%);
+  width:42px; height:42px; border-radius:50%;
+  border:2px solid var(--blanco); background:rgba(0,0,0,.35);
+  color:var(--blanco); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; user-select:none; transition:.2s;
+}
+.carrusel .nav:hover{background:rgba(0,0,0,.55)}
+.carrusel .prev{left:12px}
+.carrusel .next{right:12px}
+.paginacion{
+  position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+  display:flex; gap:8px;
+}
+.paginacion button{
+  width:10px; height:10px; border-radius:50%;
+  border:1px solid var(--blanco);
+  background:rgba(255,255,255,.5); cursor:pointer;
+}
+.paginacion button.activo{ background:var(--dorado); border-color:var(--dorado) }
+
+/* UBICACIÓN */
+.ubicacion{text-align:center}
+.mapa-wrap{max-width:600px; margin:12px auto 0;}
+.mapa{
+  width:100%; height:220px; border:none; border-radius:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+/* CONTACTOS */
+.contactos{text-align:center; margin-top:10px}
+.contacto-info{margin:15px 0; line-height:1.8; font-size:1rem}
+.contacto-info span{color:var(--verde-oscuro); font-weight:bold}
+.btn-row{display:flex; justify-content:center; flex-wrap:wrap; gap:12px;}
+
+.btn-red{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:10px 22px; font-size:1rem; color:var(--dorado);
+  border:2px solid var(--dorado); border-radius:32px;
+  text-decoration:none; transition:.25s ease; min-width:160px;
+}
+.btn-red:hover{ background:var(--dorado); color:var(--verde-oscuro); transform:translateY(-1px) }
+
+/* ===============================
+   🔰 FOOTER CON BAMBÚ ANIMADO
+   =============================== */
+footer{
+  color: var(--blanco);
+  text-align: center;
+  padding: 20px 16px;
+  border-top: 6px solid var(--madera);
+
+  position:relative;
+  overflow:hidden;
+  min-height:110px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+footer::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:url('../IMG/Bambu.png');
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center bottom;
+  animation:bambuDrift 30s ease-in-out infinite;
+  will-change:background-position;
+  z-index:0;
+}
+footer::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, rgba(15,61,46,.88), rgba(15,61,46,.88));
+  z-index:1;
+}
+footer p{position:relative; z-index:2; margin:0;}
+
+/* 🎞️ Animación + accesibilidad */
+@keyframes bambuDrift{
+  0%   { background-position:center 100%; }
+  50%  { background-position:center 96%; }
+  100% { background-position:center 100%; }
+}
+@media (prefers-reduced-motion: reduce){
+  header::before, footer::before{ animation:none !important; }
+}
+
+/* BOTONES FLOTANTES */
+.social-float{
+  position:fixed; bottom:20px; right:20px;
+  display:flex; flex-direction:column; gap:12px; z-index:999;
+}
+.social-float a{
+  width:50px; height:50px; display:flex; justify-content:center; align-items:center;
+  border-radius:50%; text-decoration:none; color:white; font-size:24px;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);
+  transition:transform .2s ease, opacity .3s ease;
+}
+.social-float a:hover{transform:scale(1.1)}
+.whatsapp{background:#25D366;}
+.instagram{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);}
+.facebook{background:#1877F2;}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+  .foto-perfil{width:120px;height:120px}
+  section{margin:22px 12px; padding:16px}
+  #horarios{max-width:90%; padding:14px;}
+  .mapa{height:200px}
+  .social-float a{width:44px;height:44px;font-size:22px}
+  .carrusel img{height:260px}
+}
+@media (max-width:480px){
+  .foto-perfil{width:100px;height:100px}
+  .mapa{height:180px}
+  .social-float a{width:42px;height:42px;font-size:20px}
+  .carrusel img{height:210px}
+}
+
+
